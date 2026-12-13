@@ -69,7 +69,9 @@ The mechanism that lets a coding session in *any* repo feed this vault without e
 A different class from everything above. `skills/<name>/SKILL.md` files are symlinked into `~/.claude/skills/` by `skills/link-global.sh`, so Claude Code **auto-discovers** them in every project — no vault trigger phrase, routing is by each skill's `description`. Setup and provenance: `skills/README.md`.
 
 - `ai-tells` — scan prose for the tells that mark it machine-written, plus a tested two-pass grep block. Ready now.
+- `audit-verification` — verify each automated-audit finding against the code before remediating. Ready now.
 - `create-cli` — CLI design rubric: args, flags, output contract, exit codes. Ready now.
+- `editorial-proposals` — many-item edits approved per item in AskUserQuestion batches, applied by one asserting script. Ready now.
 - `github-deep-review` — evidence-first PR/issue review: root cause, best fix, provenance. Needs `gh`.
 - `markdown-converter` — PDF/Office/HTML/YouTube → Markdown. Needs `uvx`.
 - `one-password` — tmux-safe `op` secret read/store/inject, service-account-first. Needs `op`; set your vault/item names first.

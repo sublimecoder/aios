@@ -21,7 +21,9 @@ Don't run `npx skills add` against this repo. That installer relocates skills in
 
 | Skill | What it does | Needs before use |
 |---|---|---|
+| `audit-verification` | Check each finding of an automated audit against the code before fixing it: confirmed, already done, or wrong | nothing (pure guidance) |
 | `create-cli` | CLI design rubric: args, flags, output contract, exit codes, dry-run | nothing (pure guidance) |
+| `editorial-proposals` | Many-item copy or code edits: BEFORE/AFTER per item, approval in AskUserQuestion batches, apply only approved items | nothing (pure guidance) |
 | `github-deep-review` | Evidence-first PR/issue review: root cause, best fix, provenance | `gh`, `rg`, `git` |
 | `markdown-converter` | PDF / Office / HTML / YouTube → Markdown | `uv`/`uvx` — `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 | `one-password` | tmux-safe `op` secret read/store/inject, service-account-first | `op` CLI + `tmux`; export `OP_SERVICE_ACCOUNT_TOKEN` scoped to a restricted automation vault; set your own vault/item names |
@@ -38,4 +40,4 @@ Don't run `npx skills add` against this repo. That installer relocates skills in
 
 ## Provenance
 
-Ported and de-personalized from [steipete/agent-scripts](https://github.com/steipete/agent-scripts). Author-specific plumbing was removed: hardcoded home paths repointed, private tooling and author-identity branches stripped, non-Claude agent configs dropped. Skills that hard-depended on the author's private infrastructure were not ported.
+`audit-verification` and `editorial-proposals` are original to this repo. The rest are ported and de-personalized from [steipete/agent-scripts](https://github.com/steipete/agent-scripts). Author-specific plumbing was removed: hardcoded home paths repointed, private tooling and author-identity branches stripped, non-Claude agent configs dropped. Skills that hard-depended on the author's private infrastructure were not ported.

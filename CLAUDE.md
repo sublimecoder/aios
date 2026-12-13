@@ -63,8 +63,10 @@ Three scope-neutral files in `AIOS/Systems/`, meant to be imported by your **glo
 - [[effort-table]] — task type → model. The one place model names live; every agent file and skill inherits from it.
 - [[reasoning-doctrine]] — standing cognitive procedures (read intent, verify facts, mark certainty, self-attack, final gate).
 - [[ponytail-amendment]] and [[plan-recon-amendment]] — dead-code asymmetry, and recon order for planning.
+- [[ask-protocol]] — decisions go in the AskUserQuestion dialog, never a prose question at a turn's end. Backed by the Stop hook `AIOS/Systems/hooks/ask-guard.py`.
+- [[tmp-is-ram]] — no installs or clones in a tmpfs `/tmp`. Backed by the PreToolUse hook `AIOS/Systems/hooks/no-heavy-tmp.sh`.
 
-All four are listed in `AIOS_DELIBERATE_EDIT_PATHS` (`AIOS/Systems/hooks/rules-lib.sh`), so the write guard refuses an edit to them as a side effect of another task. Change one as its own deliberate task.
+The first four are listed in `AIOS_DELIBERATE_EDIT_PATHS` (`AIOS/Systems/hooks/rules-lib.sh`), so the write guard refuses an edit to them as a side effect of another task. Change one as its own deliberate task.
 
 ## Enforcement is wired per-harness — and can be absent
 The rules above (scope wall, `sources/` immutability, personal-notes protection) are enforced mechanically by `.claude/hooks/vault-write-guard.sh` — **but only in a harness wired to it.** Claude Code reads `.claude/settings.json`, which is committed here, so cloning wires it. Another harness reads a config outside this repo, so a fresh machine can get a vault whose guard never runs, silently, because unenforced rules look exactly like obeyed ones.

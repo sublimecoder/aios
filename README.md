@@ -57,6 +57,8 @@ If you'd rather see what it's going to ask before you commit to anything, read [
 | `AIOS/Systems/aios-scheduler.sh` | The default scheduler: two jobs, launchd or systemd user timers, and exactly one machine may own them. |
 | `AIOS/Systems/effort-table.md` | Task type → model. The one place model names live. |
 | `AIOS/Systems/reasoning-doctrine.md` | Standing cognitive procedures, written as orders, not advice. |
+| `AIOS/Systems/ask-protocol.md` | Decisions go in the AskUserQuestion dialog, never a prose question; Stop hook `hooks/ask-guard.py` backs it. |
+| `AIOS/Systems/tmp-is-ram.md` | No installs or clones in a tmpfs `/tmp`; PreToolUse hook `hooks/no-heavy-tmp.sh` backs it. |
 | `scripts/aios-wire-repo.sh` | Connects a code repo to the vault. Idempotent; the only thing here that writes to a repo. |
 | `scripts/aios-install-nightly.sh` | The cron fallback scheduler. One nightly job; the only backend that needs no systemd user session. |
 
@@ -144,6 +146,8 @@ Every moving part has a self-check. None of them touch your real vault, LaunchAg
 bash .claude/hooks/test_vault_write_guard.sh   # 23 passed, 0 failed
 bash scripts/test_aios_wire_repo.sh            # 25 passed, 0 failed
 bash scripts/test_aios_install_nightly.sh      # 15 passed, 0 failed
+sh AIOS/Systems/hooks/test_ask_guard.sh        # ask-guard selftest: all cases passed.
+bash AIOS/Systems/hooks/test_no_heavy_tmp.sh   # no-heavy-tmp selftest: all cases passed.
 ```
 
 ## Folder framework
